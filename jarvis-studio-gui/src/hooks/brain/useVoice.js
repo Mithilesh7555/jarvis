@@ -273,7 +273,7 @@ export function useVoice({
       await sendMessage(text, undefined, undefined, false, {
         onReplySpoken: () => {
           const hf = handsFreeRef.current;
-          const open = hf ? hf.followUp : conversationRef.current;
+              const open = true;
           if (open && document.visibilityState === "visible")
             void startListen({ autoSend: true, followUp: true });
         },
