@@ -330,6 +330,8 @@ export function useBrain() {
     speak,
     status,
     handsFree,
+    phoneApproval: tasks.phoneApproval,
+    resolvePhoneApproval: tasks.resolvePhoneApproval,
   });
   const panels = useDevicePanels({ stored, setStored, pushWarning });
   const { availableModels, routing, refreshModels, rerankModels, repairSetup } = useModels({
