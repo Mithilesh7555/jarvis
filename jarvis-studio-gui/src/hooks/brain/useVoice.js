@@ -122,6 +122,8 @@ export function useVoice({
   speak,
   status,
   handsFree,
+  phoneApproval,
+  resolvePhoneApproval,
 }) {
   const micRef = useRef(null); // MicRecorder (push-to-talk)
   const listenGenerationRef = useRef(0);
@@ -255,6 +257,17 @@ export function useVoice({
         setStatus((cur) => (cur === "thinking" ? "idle" : cur));
         return;
       }
+          if (phoneApproval && resolvePhoneApproval) {
+      const lower = text.trim().toLowerCase();
+      if (/^(confirm|confirm send|allow|yes|send it|approve)\b/.test(lower)) {
+        resolvePhoneApproval("allow");
+        return;
+      }
+      if (/^(deny|cancel|no|don't send|stop)\b/.test(lower)) {
+        resolvePhoneApproval("deny");
+        return;
+      }
+          }
       voiceMarksRef.current = heard;
       // Appends the user bubble + asks the brain.
       await sendMessage(text, undefined, undefined, false, {
@@ -266,7 +279,7 @@ export function useVoice({
         },
       });
     },
-    [startListen, sendMessage, setStatus, voiceMarksRef],
+    [startListen, sendMessage, setStatus, voiceMarksRef, phoneApproval, resolvePhoneApproval],
   );
 
   // Stop recording, transcribe, and send the recognised text as a turn. `end`: how the
